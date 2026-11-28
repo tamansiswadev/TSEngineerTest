@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The URL comes from prisma.config.ts (Prisma 7 rejects it here).
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  DOCTOR
+  NURSE
+  REGISTRATION
+  PHARMACY
+  IT
+}
+
+enum QueueStatus {
+  WAITING
+  CALLED
+  DONE
+}
+
+enum PrescriptionStatus {
+  PENDING
+  DISPENSED
+}
+
+model User {
+  id            String         @id @default(cuid())
+  name          String
+  email         String         @unique
+  role          Role
+  passwordHash  String
+  createdAt     DateTime       @default(now())
+  sessions      Session[]
+  prescriptions Prescription[]
+  reports       Report[]
+}
+
+/// Login session. The cookie holds the raw token; only its SHA-256 is stored.
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model Patient {
+  id            String         @id @default(cuid())
+  /// Medical record number, e.g. RM-004812.
+  mrn           String         @unique
+  name          String
+  birthDate     DateTime       @db.Date
+  queue         QueueEntry[]
+  bed           Bed?
+  prescriptions Prescription[]
+}
+
+model QueueEntry {
+  id        String      @id @default(cuid())
+  number    String
+  clinic    String
+  status    QueueStatus @default(WAITING)
+  patientId String
+  patient   Patient     @relation(fields: [patientId], references: [id])
+  createdAt DateTime    @default(now())
+
+  @@index([createdAt])
+}
+
+model Bed {
+  id        String   @id @default(cuid())
+  ward      String
+  code      String
+  patientId String?  @unique
+  patient   Patient? @relation(fields: [patientId], references: [id])
+  diagnosis String?
+
+  @@unique([ward, code])
+}
+
+model Prescription {
+  id             String             @id @default(cuid())
+  drug           String
+  dose           String
+  status         PrescriptionStatus @default(PENDING)
+  patientId      String
+  patient        Patient            @relation(fields: [patientId], references: [id])
+  prescribedById String
+  prescribedBy   User               @relation(fields: [prescribedById], references: [id])
+  createdAt      DateTime           @default(now())
+}
+
+/// First draft of the "Report to IT" feature, started by a previous developer.
+model Report {
+  id          String   @id @default(cuid())
+  description String
+  pageUrl     String
+  status      String   @default("NEW")
+  reporterId  String
+  reporter    User     @relation(fields: [reporterId], references: [id])
+  createdAt   DateTime @default(now())
+}

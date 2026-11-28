@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.next/
+.env
+*.tsbuildinfo
+api/src/generated/
+web/test-results/
+web/playwright-report/
+.DS_Store
+.env.local

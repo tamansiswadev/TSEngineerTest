@@ -1,0 +1,26 @@
+.fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 1000;
+  background: #b42318; color: #fff; border: 0; border-radius: 999px;
+  padding: 12px 18px; font: 600 14px/1 system-ui, sans-serif; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+.backdrop { position: fixed; inset: 0; z-index: 1001; background: rgba(15, 20, 25, 0.45); display: grid; place-items: center; padding: 16px; }
+.panel { background: #fff; color: #1c2430; width: 100%; max-width: 520px; max-height: 92vh; overflow: auto; border-radius: 12px; padding: 18px 20px; font: 14px/1.5 system-ui, sans-serif; }
+.head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.head h2 { margin: 0; font-size: 18px; }
+.x { border: 0; background: none; font-size: 24px; line-height: 1; cursor: pointer; padding: 4px 8px; }
+.preview { margin: 0 0 12px; }
+.preview img { width: 100%; border: 1px solid #dde2ea; border-radius: 8px; }
+.preview figcaption, .muted { color: #5d6878; font-size: 13px; }
+.panel label { display: block; font-size: 13px; color: #5d6878; margin-bottom: 4px; }
+.panel textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #dde2ea; border-radius: 8px; resize: vertical; box-sizing: border-box; }
+.impact { border: 0; padding: 0; margin: 12px 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.impact legend { font-size: 13px; color: #5d6878; margin-bottom: 4px; }
+.impact label { display: flex; align-items: center; gap: 6px; border: 1px solid #dde2ea; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: #1c2430; margin: 0; }
+.impact label.on { border-color: #2d6327; background: #e0f2de; }
+.impact input { margin: 0; }
+.error { color: #b42318; }
+.actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 12px; }
+.actions button, .actions a { font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #dde2ea; background: #fff; cursor: pointer; }
+.primary { background: #2d6327 !important; color: #fff; border-color: #2d6327 !important; }
+.primary:disabled { opacity: 0.6; }
