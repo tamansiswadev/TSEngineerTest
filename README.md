@@ -1,6 +1,6 @@
 # SIMRS TamanHospital: take-home starter
 
-A mock hospital information system (SIMRS) for TamanHospital. The project brief comes by email. This README lists what the starter already has and how to run it.
+A mock hospital information system (SIMRS) for TamanHospital. The project brief is in [`brief/Take-Home Project.pdf`](brief/Take-Home%20Project.pdf): what to build, what to submit, and the setup steps. This README lists what the starter already has and how to run it.
 
 ## What's already here
 
@@ -17,6 +17,7 @@ A mock hospital information system (SIMRS) for TamanHospital. The project brief 
 | `api/test/helpers/test-app.ts` | Starts the API against a throwaway PostgreSQL (Testcontainers). Helpers: `loginAs`, `submitReport`, `createAgentToken`, and a 1×1 PNG. |
 | `web/e2e/` | Playwright tests: logging in, and sending a report from the Ward board. |
 | `docs/API.md` | The SIMRS API, and the endpoints the report pages call. |
+| `brief/Take-Home Project.pdf` | The project brief. |
 | `docs/AGENT-API.md` | The agent API: endpoints, scopes, error codes, and who moves a report between statuses. |
 
 ## Run it
